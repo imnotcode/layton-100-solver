@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>핀 정사각형 풀이판</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace" aria-label="핀 정사각형 풀이판">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Layton 100</p>
+            <h1>핀 정사각형 풀이판</h1>
+          </div>
+          <div class="score-card" aria-live="polite">
+            <span id="squareCount">0</span><span>/ 7</span>
+          </div>
+        </header>
+
+        <div class="board-area">
+          <canvas id="puzzleCanvas" width="720" height="720" aria-label="핀 보드"></canvas>
+          <div id="toast" class="toast" role="status" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <aside class="panel" aria-label="풀이 도구">
+        <section class="tool-section">
+          <h2>색상</h2>
+          <div class="palette" id="palette" aria-label="선 색상 선택"></div>
+        </section>
+
+        <section class="tool-section">
+          <h2>보조 기능</h2>
+          <label class="toggle">
+            <input type="checkbox" id="showCandidates" checked />
+            <span>가능한 정사각형 표시</span>
+          </label>
+          <label class="toggle">
+            <input type="checkbox" id="strictPins" checked />
+            <span>이미 쓴 핀은 막기</span>
+          </label>
+          <label class="toggle">
+            <input type="checkbox" id="showLabels" />
+            <span>핀 번호 보기</span>
+          </label>
+        </section>
+
+        <section class="tool-section">
+          <h2>직접 선택</h2>
+          <p class="hint">핀 4개를 차례로 누르면 정사각형인지 검사해서 추가합니다.</p>
+          <div class="selected-pins" id="selectedPins">선택된 핀 없음</div>
+          <button type="button" id="clearSelection">핀 선택 해제</button>
+        </section>
+
+        <section class="tool-section">
+          <h2>작업</h2>
+          <div class="button-grid">
+            <button type="button" id="undoButton">되돌리기</button>
+            <button type="button" id="clearButton">초기화</button>
+            <button type="button" id="saveButton">PNG 저장</button>
+            <button type="button" id="copyStateButton">배치 복사</button>
+          </div>
+        </section>
+
+        <section class="tool-section">
+          <h2>검사</h2>
+          <ul class="check-list" id="checkList"></ul>
+        </section>
+
+        <section class="tool-section placed-section">
+          <h2>현재 배치</h2>
+          <div id="placedList" class="placed-list"></div>
+        </section>
+      </aside>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
